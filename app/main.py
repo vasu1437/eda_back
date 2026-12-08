@@ -14,7 +14,7 @@ MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "50"))
 MAX_WORKSPACE_MB = int(os.getenv("MAX_WORKSPACE_MB", "200"))
 MAX_DATASETS = int(os.getenv("MAX_DATASETS_PER_WORKSPACE", "10"))
 TTL = int(os.getenv("WORKSPACE_TTL_SECONDS", "180"))
-ORIGINS = [x.strip() for x in os.getenv("FRONTEND_ORIGINS", "http://localhost:5173").split(",") if x.strip()]
+ORIGINS = os.getenv("FRONTEND_ORIGINS","") 
 
 # Process-local RAM only. No files or database are used for dataset persistence.
 workspaces: dict[str, dict[str, Any]] = {}
